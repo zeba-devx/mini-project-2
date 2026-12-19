@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crane Details | Crane Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/customer-style.css}">
+</head>
+
+<body>
+
+<div class="dashboard-layout customer-dashboard">
+
+    <!-- Customer Sidebar -->
+    <div th:replace="~{common/fragments/customer-sidebar :: customerSidebar('cranes')}">
+    </div>
+
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="customer-header">
+
+            <div>
+                <span class="header-label">OUR EQUIPMENT</span>
+                <h1>Crane Details</h1>
+                <p>View complete crane specifications and rental information.</p>
+            </div>
+
+            <a th:href="@{/customer/profile}" class="profile-shortcut">
+                <span class="profile-avatar"
+                      th:text="${#strings.substring(customer.customerName, 0, 1)}">
+                    C
+                </span>
+
+                <span th:text="${customer.customerName}"></span>
+            </a>
+
+        </header>
+
+
+        <div class="customer-content">
+
+            <!-- Breadcrumb -->
+            <div class="crane-breadcrumb">
+                <a th:href="@{/customer/dashboard}">Dashboard</a>
+                <span>/</span>
+                <a th:href="@{/customer/browse-cranes}">Browse Cranes</a>
+                <span>/</span>
+                <span>Crane Details</span>
+            </div>
+
+
+            <!-- Crane Details -->
+            <section class="crane-detail-container">
+
+                <!-- Crane Overview -->
+                <div class="crane-detail-header">
+
+                    <div>
+                        <span class="detail-type-label"
+                              th:text="${crane.craneType.typeName}">
+                            Crane Type
+                        </span>
+
+                        <h2 th:text="${crane.craneName}">
+                            Crane Name
+                        </h2>
+
+                        <p class="detail-registration">
+                            Registration Number:
+                            <strong th:text="${crane.registrationNumber}">
+                                Registration Number
+                            </strong>
+                        </p>
+                    </div>
+
+                    <span class="crane-status"
+                          th:classappend="${crane.craneStatus == 'Available'} ? ' available' :
+                                          (${crane.craneStatus == 'Maintenance'} ? ' maintenance' : ' rented')"
+                          th:text="${crane.craneStatus}">
+                        Available
+                    </span>
+
+                </div>
+
+
+                <!-- Crane Visual -->
+                <div class="crane-detail-visual">
+
+                    <div class="crane-visual-content">
+                        <span>CRANE CONNECT</span>
+                        <h3 th:text="${crane.craneName}">Crane Name</h3>
+                        <p>Industrial Equipment</p>
+                    </div>
+
+                    <div class="crane-visual-mark">
+                        CC
+                    </div>
+
+                </div>
+
+
+                <!-- Specifications -->
+                <div class="crane-detail-section">
+
+                    <div class="section-title">
+                        <div>
+                            <h2>Crane Specifications</h2>
+                            <p>Technical information about this equipment.</p>
+                        </div>
+                    </div>
+
+                    <div class="crane-detail-grid">
+
+                        <div class="detail-item">
+                            <span>Crane Name</span>
+                            <strong th:text="${crane.craneName}"></strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Registration Number</span>
+                            <strong th:text="${crane.registrationNumber}"></strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Crane Type</span>
+                            <strong th:text="${crane.craneType.typeName}"></strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Capacity</span>
+                            <strong th:text="${crane.capacity}"></strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Current Status</span>
+                            <strong th:text="${crane.craneStatus}"></strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Rental Information -->
+                <div class="crane-rental-info">
+
+                    <div>
+                        <span class="rental-info-label">Rental Rate</span>
+
+                        <h2>
+                            ₹<span th:text="${crane.ratePerDay}"></span>
+                        </h2>
+
+                        <p>Per day</p>
+                    </div>
+
+                    <div class="rental-info-note">
+                        <strong>Flexible Rental Period</strong>
+                        <p>
+                            Select your preferred rental dates when
+                            placing a booking request.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Actions -->
+                <div class="crane-detail-actions">
+
+                    <a th:href="@{/customer/browse-cranes}"
+                       class="btn-secondary">
+                        Back to Browse Cranes
+                    </a>
+
+                    <!-- Connect this link to your booking form route -->
+                    <a th:if="${crane.craneStatus == 'Available'}"
+                       th:href="@{/customer/add-rental(craneId=${crane.craneId})}"
+                       class="crane-book-btn">
+                        Book This Crane
+                        <span>&rarr;</span>
+                    </a>
+
+                    <span th:unless="${crane.craneStatus == 'Available'}"
+                          class="crane-unavailable-message">
+                        This crane is currently not available for booking.
+                    </span>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

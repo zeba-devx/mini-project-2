@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title >Add Customer</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Admin Sidebar -->
+        <div th:replace="~{common/fragments/admin-sidebar :: adminSidebar('customers')}">
+        </div>
+
+        <main class="dashboard-main">
+
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div>
+                    <h2 >Edit Customers </h2>
+                    <p>Manage Customers in Crane Connect.</p>
+                </div>
+            </header>
+            
+            <div class="page-container">
+
+                <!-- Breadcrumb -->
+                <div class="section-heading">
+                    <div>
+                         <h2 >Edit Customers </h2>
+                        <p>
+                            Enter the Customer details below.
+                        </p>
+                    </div>
+
+                    <a th:href="@{/admin/customers}"
+                       class="btn-secondary">
+                        ← Back to Customers 
+                    </a>
+                </div>
+                
+                  <!-- Form Card -->
+                <section class="dashboard-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Customer Details</h2>
+                            <p>Provide the required information.</p>
+                        </div>
+                    </div>
+                    
+                    <form th:action="@{/admin/update-customer/{id}(id=${customerId})}"
+                          th:object="${formDetails}"
+                          method="post">
+                          
+                          <div class="alert alert-error"
+						     th:if="${#fields.hasGlobalErrors()}">
+						
+						    <p th:each="err : ${#fields.globalErrors()}"
+						       th:text="${err}">
+						    </p>
+						
+						</div>
+						
+						
+						 <!-- Customer  Name -->
+                        <div class="form-group">
+
+                            <label for="customerName">Customer Name</label>
+
+                            <input type="text"
+                                   id="customerName"
+                                   th:field="*{customerName}"
+                                   placeholder="Enter Customer Name"
+                                   required>
+
+                            <small class="field-error"
+                                   th:if="${#fields.hasErrors('customerName')}"
+                                   th:errors="*{customerName}">
+                            </small>
+
+                        </div>
+                        
+                         <!-- Username -->
+                        <div class="form-group">
+
+                            <label for="username">Username</label>
+
+                            <input type="text"
+                                   id="username"
+                                   th:field="*{username}"
+                                   placeholder="Enter Username"
+                                   required>
+
+                            <small class="field-error"
+                                   th:if="${#fields.hasErrors('username')}"
+                                   th:errors="*{username}">
+                            </small>
+
+                        </div>
+                        
+                         <!-- Email -->
+                        <div class="form-group">
+
+                            <label for="userEmail">Email</label>
+
+                            <input type="email"
+                                   id="userEmail"
+                                   th:field="*{userEmail}"
+                                   placeholder="Enter Email"
+                                   required>
+
+                            <small class="field-error"
+                                   th:if="${#fields.hasErrors('userEmail')}"
+                                   th:errors="*{userEmail}">
+                            </small>
+
+                        </div>
+                        
+                         <!-- Address -->
+                        <div class="form-group">
+		                    <label>Address</label>
+		                    <textarea th:field="*{address}"
+		                              placeholder="Enter your address"
+		                              rows="2"
+		                              required></textarea>
+		                              
+		                    <small class="field-error"
+		           				th:if="${#fields.hasErrors('address')}"
+		           				th:errors="*{address}">
+		    				</small>
+		                </div>
+		                
+		                <!-- Phone -->
+		                <div class="form-group">
+		                    <label>Phone Number</label>
+		                    <input type="tel"
+		                           th:field="*{phone}"
+		                           placeholder="Enter your phone number"
+		                           required>
+		                    
+		                    <small class="field-error"
+		           				th:if="${#fields.hasErrors('phone')}"
+		           				th:errors="*{phone}">
+		    				</small>
+		                    
+		                </div>
+                        
+                         <!-- Buttons -->
+                        <div class="form-actions">
+
+                            <a th:href="@{/admin/customers}"
+                               class="btn-secondary">
+                                Cancel
+                            </a>
+
+                            <button type="submit" class="btn-primary">
+                                Update Customer
+                            </button>
+
+                        </div>
+
+                    </form>
+                    
+                    </section>
+
+            </div>
+
+            <!-- Footer -->
+            <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
+                
+                    
+            

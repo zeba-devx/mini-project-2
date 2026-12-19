@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Make Payment | Crane Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Admin Sidebar -->
+    <div th:replace="~{common/fragments/admin-sidebar :: adminSidebar('payments')}"></div>
+
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div>
+                <h1>Make Payment</h1>
+                <p>Review rental details and complete the payment.</p>
+            </div>
+
+            <a th:href="@{/admin/payments}" class="btn-secondary">
+                Back to Payments
+            </a>
+        </header>
+
+        <div class="page-container">
+
+            <!-- Rental Information -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Rental Information</h2>
+                    <span th:text="'Rental #' + ${rental.rentalId}"></span>
+                </div>
+
+                <div class="rental-details-grid">
+
+                    <div>
+                        <label>Customer Name</label>
+                        <p th:text="${rental.customer.customerName}"></p>
+                    </div>
+
+                    <div>
+                        <label>Phone Number</label>
+                        <p th:text="${rental.customer.phone}"></p>
+                    </div>
+
+                    <div>
+                        <label>Start Date</label>
+                        <p th:text="${#temporals.format(rental.startDate, 'dd MMM yyyy')}"></p>
+                    </div>
+
+                    <div>
+                        <label>End Date</label>
+                        <p th:text="${#temporals.format(rental.endDate, 'dd MMM yyyy')}"></p>
+                    </div>
+
+                    <div>
+                        <label>Rental Status</label>
+                        <p th:text="${rental.rentalStatus}"></p>
+                    </div>
+
+                    <div>
+                        <label>Payment Status</label>
+                        <p>Unpaid</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Selected Cranes -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Selected Cranes</h2>
+                    <span th:text="${#lists.size(rental.rentalItems)} + ' cranes'"></span>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Crane Name</th>
+                                <th>Registration Number</th>
+                                <th>Crane Type</th>
+                                <th>Capacity</th>
+                                <th>Rate / Day</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="item, stat : ${rental.rentalItems}">
+
+                                <td th:text="${stat.count}"></td>
+
+                                <td th:text="${item.crane.craneName}"></td>
+
+                                <td th:text="${item.crane.registrationNumber}"></td>
+
+                                <td th:text="${item.crane.craneType.typeName}"></td>
+
+                                <td th:text="${item.crane.capacity}"></td>
+
+                                <td th:text="${item.ratePerDay}"></td>
+
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(rental.rentalItems)}">
+                                <td colspan="6" class="empty-message">
+                                    No rental items found.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Total Amount -->
+                <div class="rental-total">
+                    <span>Total Amount Payable</span>
+                    <strong th:text="${rental.totalAmount}"></strong>
+                </div>
+
+            </section>
+
+
+            <!-- Payment Form -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Payment Details</h2>
+                </div>
+
+                <form th:action="@{/admin/save-payment}"
+                      th:object="${payment}"
+                      method="post">
+
+                    <!-- Rental ID -->
+                    <input type="hidden" th:field="*{rental.rentalId}">
+
+                    <div class="form-group">
+
+                        <label for="paymentMode">Payment Mode</label>
+
+                        <select id="paymentMode"
+                                th:field="*{paymentMode}"
+                                required>
+
+                            <option value="">Select Payment Mode</option>
+                            <option value="Cash">Cash</option>
+                            <option value="UPI">UPI</option>
+                            <option value="Card">Card</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+
+                        </select>
+
+                        <small class="error-message"
+                               th:if="${#fields.hasErrors('paymentMode')}"
+                               th:errors="*{paymentMode}">
+                        </small>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <a th:href="@{/admin/payments}"
+                           class="btn-secondary">
+                            Cancel
+                        </a>
+
+                        <button type="submit"
+                                class="btn-primary"
+                                onclick="return confirm('Confirm that the full rental amount has been received?');">
+                            Confirm Payment
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+        <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

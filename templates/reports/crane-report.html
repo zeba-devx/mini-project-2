@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crane Utilization Report | Crane Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <div th:replace="~{common/fragments/admin-sidebar :: adminSidebar('reports')}"></div>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Crane Utilization Report</h1>
+                <p>Analyse crane bookings and rental performance.</p>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <!-- Summary -->
+            <section class="dashboard-stats">
+
+                <div class="stat-card">
+                    <h3>Total Cranes</h3>
+                    <p th:text="${totalCranes}"></p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Crane Bookings</h3>
+                    <p th:text="${totalCraneBookings}"></p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Rental Days</h3>
+                    <p th:text="${totalRentalDays}"></p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Rental Value</h3>
+                    <p th:text="${totalRentalValue}"></p>
+                </div>
+
+            </section>
+
+
+            <!-- Date Filters -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Filter Crane Report</h2>
+                </div>
+
+                <form th:action="@{/admin/crane-report}"
+                      method="get"
+                      class="report-filter-form">
+
+                    <div class="filter-group">
+                        <label for="fromDate">From Date</label>
+
+                        <input type="date"
+                               id="fromDate"
+                               name="fromDate"
+                               th:value="${fromDate}">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="toDate">To Date</label>
+
+                        <input type="date"
+                               id="toDate"
+                               name="toDate"
+                               th:value="${toDate}">
+                    </div>
+
+                    <div class="filter-actions">
+
+                        <button type="submit" class="btn-primary">
+                            Apply Filters
+                        </button>
+
+                        <a th:href="@{/admin/crane-report}"
+                           class="btn-secondary">
+                            Clear
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Crane Utilization Records -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Crane Utilization Details</h2>
+                    <span th:text="${totalCranes} + ' cranes'"></span>
+                </div>
+
+                <div th:if="${errorMessage}"
+                     class="alert alert-danger"
+                     th:text="${errorMessage}">
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Crane Name</th>
+                                <th>Registration Number</th>
+                                <th>Crane Type</th>
+                                <th>Crane Status</th>
+                                <th>Total Bookings</th>
+                                <th>Rental Days</th>
+                                <th>Rental Value</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="crane, stat : ${cranes}">
+
+                                <td th:text="${stat.count}"></td>
+
+                                <td th:text="${crane.craneName}"></td>
+
+                                <td th:text="${crane.registrationNumber}"></td>
+
+                                <td th:text="${crane.craneTypeName}"></td>
+
+                                <td th:text="${crane.craneStatus}"></td>
+
+                                <td th:text="${crane.totalBookings}"></td>
+
+                                <td th:text="${crane.totalRentalDays}"></td>
+
+                                <td th:text="${crane.totalRentalValue}"></td>
+
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(cranes)}">
+                                <td colspan="8" class="empty-message">
+                                    No crane records found.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <div class="report-back-link">
+                <a th:href="@{/admin/reports}" class="btn-secondary">
+                    Back to Reports
+                </a>
+            </div>
+
+        </div>
+
+        <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

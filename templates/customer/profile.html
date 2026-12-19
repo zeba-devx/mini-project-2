@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Crane Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/customer-style.css}">
+</head>
+
+<body>
+
+<div class="dashboard-layout customer-dashboard">
+
+    <!-- Customer Sidebar -->
+    <div th:replace="~{common/fragments/customer-sidebar :: customerSidebar('profile')}">
+    </div>
+
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="customer-header">
+
+            <div>
+                <span class="header-label">MY ACCOUNT</span>
+                <h1>My Profile</h1>
+                <p>View and manage your personal information.</p>
+            </div>
+
+            <a th:href="@{/customer/dashboard}" class="profile-shortcut">
+                <span class="profile-avatar"
+                      th:text="${#strings.substring(customer.customerName, 0, 1)}">
+                    C
+                </span>
+
+                <span th:text="${customer.customerName}"></span>
+            </a>
+
+        </header>
+
+
+        <div class="customer-content">
+
+            <!-- Breadcrumb -->
+            <div class="crane-breadcrumb">
+                <a th:href="@{/customer/dashboard}">Dashboard</a>
+                <span>/</span>
+                <span>My Profile</span>
+            </div>
+
+
+            <!-- Success / Error Messages -->
+            <div th:if="${successMessage}"
+                 class="customer-success"
+                 th:text="${successMessage}">
+            </div>
+
+            <div th:if="${errorMessage}"
+                 class="customer-error"
+                 th:text="${errorMessage}">
+            </div>
+
+
+            <!-- Profile Overview -->
+            <section class="profile-overview">
+
+                <div class="profile-large-avatar"
+                     th:text="${#strings.substring(customer.customerName, 0, 1)}">
+                    C
+                </div>
+
+                <div class="profile-overview-details">
+
+                    <span class="profile-label">CUSTOMER ACCOUNT</span>
+
+                    <h2 th:text="${customer.customerName}">
+                        Customer Name
+                    </h2>
+
+                    <p th:text="${customer.user.userEmail}">
+                        customer@email.com
+                    </p>
+
+                    <span class="customer-account-badge">
+                        Registered Customer
+                    </span>
+
+                </div>
+
+                <div class="profile-overview-action">
+
+                    <a th:href="@{/customer/edit-profile}"
+                       class="crane-book-btn">
+                        Edit Profile
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- Personal Information -->
+            <section class="customer-detail-section">
+
+                <div class="profile-section-heading">
+
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>Your personal and contact details.</p>
+                    </div>
+
+                    <span class="profile-section-icon">01</span>
+
+                </div>
+
+
+                <div class="customer-detail-grid">
+
+                    <div class="customer-detail-item">
+
+                        <span>Full Name</span>
+
+                        <strong th:text="${customer.customerName}">
+                            Customer Name
+                        </strong>
+
+                    </div>
+
+
+                    <div class="customer-detail-item">
+
+                        <span>Phone Number</span>
+
+                        <strong th:text="${customer.phone}">
+                            Phone Number
+                        </strong>
+
+                    </div>
+
+
+                    <div class="customer-detail-item profile-address">
+
+                        <span>Address</span>
+
+                        <strong th:text="${customer.address}">
+                            Customer Address
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Account Information -->
+            <section class="customer-detail-section">
+
+                <div class="profile-section-heading">
+
+                    <div>
+                        <h2>Account Information</h2>
+                        <p>Your login and account details.</p>
+                    </div>
+
+                    <span class="profile-section-icon">02</span>
+
+                </div>
+
+
+                <div class="customer-detail-grid">
+
+                    <div class="customer-detail-item">
+
+                        <span>Username</span>
+
+                        <strong th:text="${customer.user.username}">
+                            Username
+                        </strong>
+
+                    </div>
+
+
+                    <div class="customer-detail-item">
+
+                        <span>Email Address</span>
+
+                        <strong th:text="${customer.user.userEmail}">
+                            Email Address
+                        </strong>
+
+                    </div>
+
+
+                    <div class="customer-detail-item">
+
+                        <span>Account Role</span>
+
+                        <strong>Customer</strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Security Settings -->
+            <section class="customer-detail-section">
+
+                <div class="profile-section-heading">
+
+                    <div>
+                        <h2>Security Settings</h2>
+                        <p>Manage your account security.</p>
+                    </div>
+
+                    <span class="profile-section-icon">03</span>
+
+                </div>
+
+
+                <div class="profile-security-card">
+
+                    <div>
+                        <strong>Change Password</strong>
+
+                        <p>
+                            Update your account password regularly
+                            to keep your account secure.
+                        </p>
+                    </div>
+
+                    <a th:href="@{/customer/change-password}"
+                       class="btn-secondary">
+                        Change Password
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<header th:fragment="header(role, activePage)" class="main-header">
+
+    <div class="header-container">
+
+        <a th:href="${role == 'ADMIN' ? '/admin/dashboard' :
+                     (role == 'CUSTOMER' ? '/customer/dashboard' : '/')}"
+           class="brand">
+            <span class="brand-icon">CC</span>
+            <span class="brand-text">
+                <strong>CRANE CONNECT</strong>
+                <small>HEAVY EQUIPMENT RENTALS</small>
+            </span>
+        </a>
+
+        <nav class="main-nav">
+
+            <th:block th:if="${role == 'ADMIN'}">
+                <a th:href="@{/admin/dashboard}"
+                   th:classappend="${activePage == 'dashboard'} ? ' active' : ''">
+                    Dashboard
+                </a>
+                <a th:href="@{/admin/cranes}"
+                   th:classappend="${activePage == 'cranes'} ? ' active' : ''">
+                    Cranes
+                </a>
+                <a th:href="@{/admin/rentals}"
+                   th:classappend="${activePage == 'rentals'} ? ' active' : ''">
+                    Rentals
+                </a>
+                <a th:href="@{/admin/customers}"
+                   th:classappend="${activePage == 'customers'} ? ' active' : ''">
+                    Customers
+                </a>
+                <a th:href="@{/admin/payments}"
+                   th:classappend="${activePage == 'payments'} ? ' active' : ''">
+                    Payments
+                </a>
+            </th:block>
+
+            <th:block th:if="${role == 'CUSTOMER'}">
+                <a th:href="@{/customer/dashboard}">Dashboard</a>
+                <a th:href="@{/cranes}">Browse Cranes</a>
+                <a th:href="@{/customer/rentals}">My Rentals</a>
+                <a th:href="@{/customer/payments}">Payments</a>
+            </th:block>
+
+            <th:block th:if="${role == 'GUEST'}">
+                <a th:href="@{/}">Home</a>
+                <a th:href="@{/cranes}">Browse Cranes</a>
+                <a th:href="@{/registration}">Register</a>
+            </th:block>
+
+        </nav>
+
+        <div class="header-actions">
+            <a th:if="${role == 'GUEST'}"
+               th:href="@{/}"
+               class="btn-login">Login</a>
+
+            <form th:if="${role != 'GUEST'}"
+                  th:action="@{/logout}" method="post">
+                <button type="submit" class="btn-logout">
+                    Logout
+                </button>
+            </form>
+        </div>
+
+    </div>
+</header>
+
+</body>
+</html>

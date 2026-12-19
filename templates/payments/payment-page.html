@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customers| Crane Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+   <div class="dashboard-layout">
+
+    <!-- Admin Sidebar -->
+    <div th:replace="~{common/fragments/admin-sidebar :: adminSidebar('payments')}"></div>
+
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div>
+                <h1>Payment Management</h1>
+                <p>View and manage rental payment records.</p>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <!-- Payment Statistics -->
+            <section class="dashboard-stats">
+
+                <div class="stat-card">
+                    <h3>Total Payments</h3>
+                    <p th:text="${#lists.size(payments)}">0</p>
+                </div>
+
+                
+
+            </section>
+
+
+            <!-- Payment Records -->
+            <section class="dashboard-section">
+
+    <div class="section-heading">
+        <h2>Rental Payment Details</h2>
+        <span th:text="${#lists.size(rentals)} + ' rentals'"></span>
+    </div>
+
+    <div class="table-wrapper">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Rental ID</th>
+                    <th>Customer</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Total Amount</th>
+                    <th>Rental Status</th>
+                    <th>Payment Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="rental,status: ${rentals}">
+
+                    <td th:text="${status.count}"></td>
+
+                    <td th:text="${rental.customer.customerName}"></td>
+
+                    <td th:text="${#temporals.format(rental.startDate, 'dd MMM yyyy')}"></td>
+
+                    <td th:text="${#temporals.format(rental.endDate, 'dd MMM yyyy')}"></td>
+
+                    <td th:text="${rental.totalAmount}"></td>
+
+                    <td>
+                        <span th:text="${rental.rentalStatus}"></span>
+                    </td>
+
+                    <td>
+                        <span th:if="${rental.payment == null}"
+                              class="status-pending">
+                            Unpaid
+                        </span>
+
+                        <span th:unless="${rental.payment == null}"
+                              class="status-active">
+                            Paid
+                        </span>
+                    </td>
+
+                    <td>
+                        <a th:if="${rental.payment == null}"
+                           th:href="@{/admin/make-payment/{id}(id=${rental.rentalId})}"
+                           class="btn-primary">
+                            Make Payment
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(rentals)}">
+                    <td colspan="8" class="empty-message">
+                        No rental records found.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+        </div>
+
+        <!-- Footer -->
+        <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

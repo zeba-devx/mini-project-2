@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cranes| Crane Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Admin Sidebar -->
+        <div th:replace="~{common/fragments/admin-sidebar :: adminSidebar('cranes')}">
+        </div>
+        
+        <main class="dashboard-main">
+        
+        
+        <!-- Page Header -->
+            <header class="dashboard-header">
+                <div>
+                    <h2>Crane Management</h2>
+                    <p>Manage and organize cranes.</p>
+                </div>
+            </header>
+            
+             <!-- Page Content -->
+            <div class="page-container">
+
+                <!-- Heading and Add Button -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Cranes</h2>
+                        <p>View and manage all cranes.</p>
+                    </div>
+
+                    <a th:href="@{/admin/add-crane}"
+                       class="btn-primary">
+                        + Add Crane 
+                    </a>
+                </div>
+                
+                 <!-- Summary Card -->
+                <section class="dashboard-stats">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🏗️</div>
+
+                        <div>
+                            <p>Total Cranes</p>
+                            <h2 th:text="${#lists.size(cranes)}">0</h2>
+                        </div>
+                    </div>
+
+                </section>
+                
+                 <!-- Crane Table -->
+                <section class="dashboard-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>All Cranes</h2>
+                            <p>List of registered cranes.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Sl No</th>
+                                    <th>Crane Name</th>
+                                    <th>Registration Number</th>
+                                    <th>Crane Type</th>
+                                    <th>Capacity</th>
+                                    <th>Rate Per day</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            
+                            <tbody>
+
+                                <tr th:each="crane,status : ${cranes}">
+
+                                    <td th:text="${status.count}"></td>
+
+                                    <td th:text="${crane.craneName}"></td>
+                                    
+                                    <td th:text="${crane.registrationNumber}"></td>
+                                    
+                                    <td th:text="${crane.craneType.typeName}"></td>
+                                    
+                                    <td th:text="${crane.capacity}"></td>
+                                    
+                                    <td th:text="${crane.ratePerDay}"></td>
+                                    
+                                     <td th:text="${crane.craneStatus}"></td>
+                                    
+
+                                    <td>
+                                        <a th:href="@{/admin/edit-crane/{id}(id=${crane.craneId})}"
+                                           class="btn-secondary">
+                                            Edit
+                                        </a>
+                                        
+                                        <a th:href="@{/admin/delete-crane/{id}(id=${crane.craneId})}"
+                                           class="btn-secondary">
+                                            Delete
+                                        </a>
+                                    </td>
+                                    
+
+                                </tr>
+
+                                <!-- Empty Table Message -->
+                                <tr th:if="${#lists.isEmpty(cranes)}">
+                                    <td colspan="8" class="empty-message">
+                                        No cranes found. Add your first crane.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+                        
+                         </div>
+
+                </section>
+
+            </div>
+
+            <!-- Footer -->
+            <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
+                        
+                            
+                

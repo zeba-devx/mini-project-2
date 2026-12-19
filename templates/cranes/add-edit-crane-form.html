@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${pageTitle} + ' | Crane Connect'">Add Crane</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Admin Sidebar -->
+        <div th:replace="~{common/fragments/admin-sidebar :: adminSidebar('cranes')}">
+        </div>
+
+        <main class="dashboard-main">
+
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div>
+                    <h2 th:text="${pageTitle}">Add Crane </h2>
+                    <p>Manage crane in Crane Connect.</p>
+                </div>
+            </header>
+            
+            <div class="page-container">
+
+                <!-- Breadcrumb -->
+                <div class="section-heading">
+                    <div>
+                        <h2 th:text="${pageTitle}">Add Crane</h2>
+                        <p>
+                            Enter the crane details below.
+                        </p>
+                    </div>
+
+                    <a th:href="@{/admin/cranes}"
+                       class="btn-secondary">
+                        ← Back to Crane 
+                    </a>
+                </div>
+                
+                
+                <!-- Form Card -->
+                <section class="dashboard-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Crane Details</h2>
+                            <p>Provide the required information.</p>
+                        </div>
+                    </div>
+                    
+                    <form th:action="${formAction}"
+                          th:object="${crane}"
+                          method="post">
+                          
+                          <div class="alert alert-error"
+						     th:if="${#fields.hasGlobalErrors()}">
+						
+						    <p th:each="err : ${#fields.globalErrors()}"
+						       th:text="${err}">
+						    </p>
+						
+						</div>
+
+                        <!-- Hidden ID for Edit -->
+                        <input type="hidden" th:field="*{craneId}">
+                        
+                        <!-- Crane  Type -->
+                        <div class="form-group">
+
+                            <label for="craneType">Crane Type</label>
+
+                            <select id="craneType" th:field="*{craneType.typeId}">
+							    <option value="">Select Crane Type</option>
+							    
+							    <option th:each="type : ${craneTypes}"
+							            th:value="${type.typeId}"
+							            th:text="${type.typeName}">
+							    </option>
+							    
+							</select>
+
+                            <small class="field-error"
+                                   th:if="${#fields.hasErrors('craneType')}"
+                                   th:errors="*{craneType}">
+                            </small>
+
+                        </div>
+
+                        <!-- Crane  Name -->
+                        <div class="form-group">
+
+                            <label for="craneName">Crane Name</label>
+
+                            <input type="text"
+                                   id="craneName"
+                                   th:field="*{craneName}"
+                                   placeholder="Enter crane name"
+                                   required>
+
+                            <small class="field-error"
+                                   th:if="${#fields.hasErrors('craneName')}"
+                                   th:errors="*{craneName}">
+                            </small>
+
+                        </div>
+                        
+                         <!-- Crane  Number -->
+                        <div class="form-group">
+
+                            <label for="registrationNumber">Registration Number</label>
+
+                            <input type="text"
+                                   id="registrationNumber"
+                                   th:field="*{registrationNumber}"
+                                   placeholder="Enter Registration Number"
+                                   required>
+
+                            <small class="field-error"
+                                   th:if="${#fields.hasErrors('registrationNumber')}"
+                                   th:errors="*{registrationNumber}">
+                            </small>
+
+                        </div>
+                        
+                        <!-- Crane Capacity -->
+                        <div class="form-group">
+
+                            <label for="capacity">Capacity</label>
+
+                            <input type="number"
+                                   id="capacity"
+                                   th:field="*{capacity}"
+                                   placeholder="Enter Capacity"
+                                   required>
+
+                            <small class="field-error"
+                                   th:if="${#fields.hasErrors('capacity')}"
+                                   th:errors="*{capacity}">
+                            </small>
+
+                        </div>
+                        
+                        <!-- Crane Rate -->
+                        <div class="form-group">
+
+                            <label for="ratePerDay">Rate</label>
+
+                            <input type="number"
+                                   id="ratePerDay"
+                                   th:field="*{ratePerDay}"
+                                   placeholder="Enter Rate"
+                                   required>
+
+                            <small class="field-error"
+                                   th:if="${#fields.hasErrors('ratePerDay')}"
+                                   th:errors="*{ratePerDay}">
+                            </small>
+
+                        </div>
+                        
+                        <!-- Crane Status -->
+                        <div class="form-group">
+						    <label for="craneStatus">Crane Status</label>
+						
+						    <select id="craneStatus" th:field="*{craneStatus}">
+						        <option value="">Select Status</option>
+						        <option value="Available">Available</option>
+						        <option value="Rented">Rented</option>
+						        <option value="Maintenance">Maintenance</option>
+						    </select>
+						
+						    <small class="field-error"
+						           th:if="${#fields.hasErrors('craneStatus')}"
+						           th:errors="*{craneStatus}">
+						    </small>
+						 </div>   
+                        
+
+
+                        <!-- Buttons -->
+                        <div class="form-actions">
+
+                            <a th:href="@{/admin/cranes}"
+                               class="btn-secondary">
+                                Cancel
+                            </a>
+
+                            <button type="submit" class="btn-primary"
+                                    th:text="${pageTitle == 'Add Crane'} ? 'Save Crane' : 'Update Crane'">
+                                Save Crane
+                            </button>
+
+                        </div>
+
+                    </form>
+                    
+                     </section>
+
+            </div>
+
+            <!-- Footer -->
+            <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
+                
+            

@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile | Crane Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/customer-style.css}">
+</head>
+
+<body>
+
+<div class="dashboard-layout customer-dashboard">
+
+    <!-- Customer Sidebar -->
+    <div th:replace="~{common/fragments/customer-sidebar :: customerSidebar('profile')}">
+    </div>
+
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="customer-header">
+
+            <div>
+                <span class="header-label">MY ACCOUNT</span>
+                <h1>Edit Profile</h1>
+                <p>Update your personal and contact information.</p>
+            </div>
+
+            <a th:href="@{/customer/profile}" class="profile-shortcut">
+
+                <span class="profile-avatar"
+                      th:text="${#strings.substring(customer.customerName, 0, 1)}">
+                    C
+                </span>
+
+                <span th:text="${customer.customerName}"></span>
+
+            </a>
+
+        </header>
+
+
+        <div class="customer-content">
+
+            <!-- Breadcrumb -->
+            <div class="crane-breadcrumb">
+
+                <a th:href="@{/customer/dashboard}">Dashboard</a>
+                <span>/</span>
+
+                <a th:href="@{/customer/profile}">My Profile</a>
+                <span>/</span>
+
+                <span>Edit Profile</span>
+
+            </div>
+
+
+            <!-- Introduction -->
+            <section class="booking-intro">
+
+                <div>
+                    <h2>Update Your Profile</h2>
+
+                    <p>
+                        Keep your account information up to date.
+                        Your changes will be reflected in your customer profile.
+                    </p>
+                </div>
+
+                <div class="booking-intro-mark">CC</div>
+
+            </section>
+
+
+            <!-- Profile Error -->
+            <div th:if="${profileError}"
+                 class="customer-error"
+                 th:text="${profileError}">
+            </div>
+
+
+            <!-- Edit Profile Form -->
+            <section class="customer-detail-section">
+
+                <div class="profile-section-heading">
+
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>Update your name and contact details.</p>
+                    </div>
+
+                    <span class="profile-section-icon">01</span>
+
+                </div>
+
+
+                <form th:action="@{/customer/update-profile}"
+                      th:object="${profileForm}"
+                      method="post"
+                      id="editProfileForm">
+
+
+                    <div class="profile-form-grid">
+
+                        <!-- Customer Name -->
+                        <div class="profile-form-group">
+
+                            <label for="customerName">Full Name</label>
+
+                            <input type="text"
+                                   id="customerName"
+                                   th:field="*{customerName}"
+                                   placeholder="Enter your full name"
+                                   maxlength="100"
+                                   required>
+
+                            <small class="field-error"
+                                   th:if="${#fields.hasErrors('customerName')}"
+                                   th:errors="*{customerName}">
+                            </small>
+
+                        </div>
+
+
+                        <!-- Phone -->
+                        <div class="profile-form-group">
+
+                            <label for="phone">Phone Number</label>
+
+                            <input type="tel"
+                                   id="phone"
+                                   th:field="*{phone}"
+                                   placeholder="Enter your phone number"
+                                   maxlength="10"
+                                   required>
+
+                            <small class="field-error"
+                                   th:if="${#fields.hasErrors('phone')}"
+                                   th:errors="*{phone}">
+                            </small>
+
+                        </div>
+
+
+                        <!-- Email -->
+                        <div class="profile-form-group full-width">
+
+                            <label for="userEmail">Email Address</label>
+
+                            <input type="email"
+                                   id="userEmail"
+                                   th:field="*{userEmail}"
+                                   placeholder="Enter your email address"
+                                   required>
+
+                            <small class="field-error"
+                                   th:if="${#fields.hasErrors('userEmail')}"
+                                   th:errors="*{userEmail}">
+                            </small>
+
+                        </div>
+
+
+                        <!-- Address -->
+                        <div class="profile-form-group full-width">
+
+                            <label for="address">Address</label>
+
+                            <textarea id="address"
+                                      th:field="*{address}"
+                                      rows="4"
+                                      placeholder="Enter your complete address"
+                                      maxlength="255"
+                                      required></textarea>
+
+                            <small class="field-error"
+                                   th:if="${#fields.hasErrors('address')}"
+                                   th:errors="*{address}">
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Account Information (Read Only) -->
+                    <div class="profile-readonly-section">
+
+                        <div class="profile-section-heading">
+
+                            <div>
+                                <h2>Account Information</h2>
+                                <p>These account details cannot be changed here.</p>
+                            </div>
+
+                            <span class="profile-section-icon">02</span>
+
+                        </div>
+
+
+                        <div class="profile-form-grid">
+
+                            <div class="profile-form-group">
+
+                                <label>Username</label>
+
+                                <input type="text"
+                                       th:value="${customer.user.username}"
+                                       readonly>
+
+                            </div>
+
+
+                            <div class="profile-form-group">
+
+                                <label>Account Type</label>
+
+                                <input type="text"
+                                       value="Customer"
+                                       readonly>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Form Actions -->
+                    <div class="profile-form-actions">
+
+                        <a th:href="@{/customer/profile}"
+                           class="btn-secondary">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="crane-book-btn">
+                            Save Changes
+                            <span>&rarr;</span>
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

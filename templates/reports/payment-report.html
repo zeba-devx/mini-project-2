@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Report | Crane Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <div th:replace="~{common/fragments/admin-sidebar :: adminSidebar('reports')}"></div>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Payment Report</h1>
+                <p>View payment transactions and total collections.</p>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <!-- Summary -->
+            <section class="dashboard-stats">
+
+                <div class="stat-card">
+                    <h3>Total Payments</h3>
+                    <p th:text="${totalPayments}"></p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Collection</h3>
+                    <p th:text="${totalCollection}"></p>
+                </div>
+
+            </section>
+
+
+            <!-- Filters -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Filter Payment Report</h2>
+                </div>
+
+                <form th:action="@{/admin/payment-report}"
+                      method="get"
+                      class="report-filter-form">
+
+                    <div class="filter-group">
+                        <label for="fromDate">From Date</label>
+
+                        <input type="date"
+                               id="fromDate"
+                               name="fromDate"
+                               th:value="${fromDate}">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="toDate">To Date</label>
+
+                        <input type="date"
+                               id="toDate"
+                               name="toDate"
+                               th:value="${toDate}">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="paymentMode">Payment Mode</label>
+
+                        <select id="paymentMode" name="paymentMode">
+
+                            <option value="">All Payment Modes</option>
+
+                            <option value="Cash"
+                                    th:selected="${selectedPaymentMode == 'Cash'}">
+                                Cash
+                            </option>
+
+                            <option value="UPI"
+                                    th:selected="${selectedPaymentMode == 'UPI'}">
+                                UPI
+                            </option>
+
+                            <option value="Card"
+                                    th:selected="${selectedPaymentMode == 'Card'}">
+                                Card
+                            </option>
+
+                            <option value="Bank Transfer"
+                                    th:selected="${selectedPaymentMode == 'Bank Transfer'}">
+                                Bank Transfer
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="filter-actions">
+
+                        <button type="submit" class="btn-primary">
+                            Apply Filters
+                        </button>
+
+                        <a th:href="@{/admin/payment-report}"
+                           class="btn-secondary">
+                            Clear
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Payment Records -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Payment Records</h2>
+                    <span th:text="${totalPayments} + ' records'"></span>
+                </div>
+
+                <div th:if="${errorMessage}"
+                     class="alert alert-danger"
+                     th:text="${errorMessage}">
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Rental ID</th>
+                                <th>Customer</th>
+                                <th>Payment Date</th>
+                                <th>Payment Mode</th>
+                                <th>Amount Paid</th>
+                                <th>Payment Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="payment, stat : ${payments}">
+
+                                <td th:text="${stat.count}"></td>
+
+                                <td th:text="${payment.rental.rentalId}"></td>
+
+                                <td th:text="${payment.rental.customer.customerName}"></td>
+
+                                <td th:text="${#temporals.format(payment.paymentDate, 'dd MMM yyyy')}"></td>
+
+                                <td th:text="${payment.paymentMode}"></td>
+
+                                <td th:text="${payment.totalAmount}"></td>
+
+                                <td>
+                                    <span class="status-active">Paid</span>
+                                </td>
+
+                                <td>
+                                    <a th:href="@{/admin/view-rental/{id}(id=${payment.rental.rentalId})}"
+                                       class="btn-secondary">
+                                        View
+                                    </a>
+                                </td>
+
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(payments)}">
+                                <td colspan="8" class="empty-message">
+                                    No payment records found.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

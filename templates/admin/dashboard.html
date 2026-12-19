@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Crane Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Reusable Admin Sidebar -->
+       <div th:replace="~{common/fragments/admin-sidebar :: adminSidebar('dashboard')}"></div>
+
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-main">
+
+            <!-- Header / Topbar -->
+            <header class="dashboard-header">
+
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Welcome to Crane Connect Admin Panel</p>
+                </div>
+
+                <div class="admin-profile">
+                    <span>Administrator</span>
+                </div>
+
+            </header>
+
+
+            <!-- Hero Banner -->
+            <section class="dashboard-hero">
+
+                <div class="hero-content">
+
+                    <span>CRANE CONNECT MANAGEMENT</span>
+
+                    <h1>
+                        Manage Your Fleet.<br>
+                        Power Every Project.
+                    </h1>
+
+                    <p>
+                        Monitor cranes, manage customer bookings
+                        and keep your rental operations running smoothly.
+                    </p>
+
+                    <a th:href="@{/admin/cranes}" class="hero-btn">
+                        Manage Cranes
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- Dashboard Statistics -->
+            <section class="dashboard-stats">
+
+                <!-- Total Cranes -->
+                <div class="stat-card">
+
+                    <div class="stat-icon">🏗️</div>
+
+                    <div>
+                        <p>Total Cranes</p>
+                        <h2 th:text="${totalCranes ?: 0}">0</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Total Customers -->
+                <div class="stat-card">
+
+                    <div class="stat-icon">👥</div>
+
+                    <div>
+                        <p>Total Customers</p>
+                        <h2 th:text="${totalCustomers ?: 0}">0</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Total Rentals -->
+                <div class="stat-card">
+
+                    <div class="stat-icon">📋</div>
+
+                    <div>
+                        <p>Total Rentals</p>
+                        <h2 th:text="${totalRentals ?: 0}">0</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Total Payments -->
+                <div class="stat-card">
+
+                    <div class="stat-icon">💰</div>
+
+                    <div>
+                        <p>Total Payments</p>
+                        <h2 th:text="${totalPayments ?: 0}">0</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Recent Rentals -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Recent Rentals</h2>
+                        <p>Latest crane rental activities</p>
+                    </div>
+
+                    <a th:href="@{/admin/rentals}">
+                        View All
+                    </a>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Rental ID</th>
+                                <th>Customer</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr th:each="rental : ${recentRentals}">
+
+                                <td th:text="${rental.rentalId}"></td>
+
+                                <td th:text="${rental.customer.customerName}"></td>
+
+                                <td th:text="${rental.startDate}"></td>
+
+                                <td th:text="${rental.endDate}"></td>
+
+                                <td>
+                                    <span class="status-badge"
+                                          th:text="${rental.rentalStatus}">
+                                    </span>
+                                </td>
+
+                            </tr>
+
+
+                            <!-- Empty Table Message -->
+                            <tr th:if="${#lists.isEmpty(recentRentals)}">
+
+                                <td colspan="5" class="empty-message">
+                                    No rental records available.
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Footer Fragment -->
+            <div th:replace="~{common/fragments/footer :: footer}">
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

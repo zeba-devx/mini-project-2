@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>::Login::</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+
+    <div class="auth-container">
+
+        <!-- Left side: Branding -->
+        <div class="auth-image-panel">
+
+            <div class="auth-overlay">
+
+                <h1>CRANE CONNECT</h1>
+
+                <h2>Powering Projects With The Right Equipment.</h2>
+                <p>
+                    Access your account to explore cranes,
+                    manage bookings and keep your projects moving.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Right side: Login form -->
+        <div class="auth-form-panel">
+
+            <div class="auth-form-wrapper">
+
+                <h2>Welcome!</h2>
+
+                <p class="auth-subtitle">
+                    Login to your Crane Connect account.
+                </p>
+
+                <!-- Login error -->
+                <div th:if="${param.error}" class="alert alert-error">
+                    Invalid username or password.
+                </div>
+
+                <!-- Logout message -->
+                <div th:if="${param.logout}" class="alert alert-success">
+                    You have been logged out successfully.
+                </div>
+                
+                <div th:if="${param.registered}" class="alert alert-success">
+   					 Registration successful! You can now login with your account.
+				</div>
+
+                <form th:action="@{/login}" method="post">
+
+                    <div class="form-group">
+
+                        <label for="username">Username</label>
+
+                        <input type="text"
+                               id="username"
+                               name="username"
+                               placeholder="Enter your username"
+                               required
+                               autofocus>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               required>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn-primary auth-submit">
+                        Login
+                    </button>
+
+                </form>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <a th:href="@{/registration}">Create Account</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

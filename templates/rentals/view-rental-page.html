@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Rental | Crane Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <div th:replace="~{common/fragments/admin-sidebar :: adminSidebar('rentals')}"></div>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Rental Details</h1>
+                <p>View complete rental information and selected cranes.</p>
+            </div>
+
+            <a th:href="@{/admin/rentals}" class="btn-secondary">
+                Back to Rentals
+            </a>
+        </header>
+
+        <div class="page-container">
+
+            <!-- Rental Information -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Rental Information</h2>
+                    <span th:text="'Rental #' + ${rental.rentalId}"></span>
+                </div>
+
+                <div class="rental-details-grid">
+
+                    <div>
+                        <label>Customer Name</label>
+                        <p th:text="${rental.customer.customerName}"></p>
+                    </div>
+
+                    <div>
+                        <label>Phone Number</label>
+                        <p th:text="${rental.customer.phone}"></p>
+                    </div>
+
+                    <div>
+                        <label>Start Date</label>
+                        <p th:text="${#temporals.format(rental.startDate, 'dd MMM yyyy')}"></p>
+                    </div>
+
+                    <div>
+                        <label>End Date</label>
+                        <p th:text="${#temporals.format(rental.endDate, 'dd MMM yyyy')}"></p>
+                    </div>
+
+                    <div>
+                        <label>Rental Status</label>
+                        <p th:text="${rental.rentalStatus}"></p>
+                    </div>
+
+                    <div>
+                        <label>Payment Status</label>
+                        <p th:if="${rental.payment != null}">Paid</p>
+                        <p th:unless="${rental.payment != null}">Unpaid</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Rental Items -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Selected Cranes</h2>
+                    <span th:text="${#lists.size(rental.rentalItems)} + ' cranes'"></span>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Crane Name</th>
+                                <th>Registration Number</th>
+                                <th>Crane Type</th>
+                                <th>Capacity</th>
+                                <th>Rate / Day</th>
+                                <th>Item Total</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="item, stat : ${rental.rentalItems}">
+
+                                <td th:text="${stat.count}"></td>
+
+                                <td th:text="${item.crane.craneName}"></td>
+
+                                <td th:text="${item.crane.registrationNumber}"></td>
+
+                                <td th:text="${item.crane.craneType.typeName}"></td>
+
+                                <td th:text="${item.crane.capacity}"></td>
+
+                                <td th:text="${item.ratePerDay}"></td>
+
+                                <td th:text="${item.totalAmount}"></td>
+
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(rental.rentalItems)}">
+                                <td colspan="7" class="empty-message">
+                                    No rental items found.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Grand Total -->
+                <div class="rental-total">
+                    <span>Total Rental Amount</span>
+                    <strong th:text="${rental.totalAmount}"></strong>
+                </div>
+
+            </section>
+
+
+            <!-- Payment Information -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Payment Information</h2>
+                </div>
+
+                <div th:if="${rental.payment != null}"
+                     class="rental-details-grid">
+
+                    <div>
+                        <label>Payment Date</label>
+                        <p th:text="${#temporals.format(rental.payment.paymentDate, 'dd MMM yyyy')}"></p>
+                    </div>
+
+                    <div>
+                        <label>Payment Mode</label>
+                        <p th:text="${rental.payment.paymentMode}"></p>
+                    </div>
+
+                    <div>
+                        <label>Amount Paid</label>
+                        <p th:text="${rental.payment.totalAmount}"></p>
+                    </div>
+
+                    <div>
+                        <label>Payment Status</label>
+                        <p>Paid</p>
+                    </div>
+
+                </div>
+
+                <div th:unless="${rental.payment != null}">
+                    <p class="empty-message">
+                        Payment has not been completed for this rental.
+                    </p>
+                </div>
+
+            </section>
+
+        </div>
+
+        <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

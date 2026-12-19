@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<aside th:fragment="adminSidebar(activePage)" class="sidebar">
+
+    <div class="sidebar-heading">
+        <span class="sidebar-logo">CC</span>
+        <div>
+            <h3>ADMIN PANEL</h3>
+            <small>Management Console</small>
+        </div>
+    </div>
+
+    <div class="sidebar-section-title">MAIN MENU</div>
+
+    <nav class="sidebar-menu">
+
+        <a th:href="@{/admin/dashboard}"
+           th:classappend="${activePage == 'dashboard'} ? ' active' : ''">
+            <span class="menu-icon">▦</span>
+            Dashboard
+        </a>
+
+        <a th:href="@{/admin/crane-types}"
+           th:classappend="${activePage == 'crane-types'} ? ' active' : ''">
+            <span class="menu-icon">⚙</span>
+            Crane Types
+        </a>
+
+        <a th:href="@{/admin/cranes}"
+           th:classappend="${activePage == 'cranes'} ? ' active' : ''">
+            <span class="menu-icon">🏗</span>
+            Manage Cranes
+        </a>
+
+        <a th:href="@{/admin/customers}"
+           th:classappend="${activePage == 'customers'} ? ' active' : ''">
+            <span class="menu-icon">♙</span>
+            Customers
+        </a>
+
+        <div class="sidebar-section-title">RENTAL OPERATIONS</div>
+
+        <a th:href="@{/admin/rentals}"
+           th:classappend="${activePage == 'rentals'} ? ' active' : ''">
+            <span class="menu-icon">▤</span>
+            Rental Bookings
+        </a>
+
+        <a th:href="@{/admin/payments}"
+           th:classappend="${activePage == 'payments'} ? ' active' : ''">
+            <span class="menu-icon">₹</span>
+            Payments
+        </a>
+
+        <a th:href="@{/admin/reports}"
+           th:classappend="${activePage == 'reports'} ? ' active' : ''">
+            <span class="menu-icon">▥</span>
+            Reports
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="admin-profile">
+            <div class="profile-avatar">A</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>System Admin</small>
+            </div>
+        </div>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="sidebar-logout">
+                ↪ Logout
+            </button>
+        </form>
+    </div>
+
+</aside>
+
+</body>
+</html>

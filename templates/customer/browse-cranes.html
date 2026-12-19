@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Browse Cranes | Crane Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/customer-style.css}">
+</head>
+
+<body>
+
+<div class="dashboard-layout customer-dashboard">
+
+    <!-- Customer Sidebar -->
+    <div th:replace="~{common/fragments/customer-sidebar :: customerSidebar('cranes')}">
+    </div>
+
+
+    <main class="dashboard-main">
+
+        <!-- Page Header -->
+        <header class="customer-header">
+
+            <div>
+                <span class="header-label">OUR EQUIPMENT</span>
+                <h1>Browse Cranes</h1>
+                <p>Explore our crane fleet and find the right equipment for your project.</p>
+            </div>
+
+            <a th:href="@{/customer/profile}" class="profile-shortcut">
+                <span class="profile-avatar"
+                      th:text="${#strings.substring(customer.customerName, 0, 1)}">
+                    C
+                </span>
+
+                <span th:text="${customer.customerName}"></span>
+            </a>
+
+        </header>
+
+
+        <div class="customer-content">
+
+            <!-- Introduction -->
+            <section class="browse-intro">
+
+                <div>
+                    <h2>Find the Right Crane for Your Project</h2>
+
+                    <p>
+                        Explore our range of cranes with different capacities
+                        and specifications. Choose the equipment that suits
+                        your project requirements.
+                    </p>
+                </div>
+
+                <div class="browse-intro-icon">
+                    CC
+                </div>
+
+            </section>
+
+
+            <!-- Filter Section -->
+            <section class="crane-filter-section">
+
+                <form th:action="@{/customer/browse-cranes}"
+                      method="get"
+                      class="crane-filter-form">
+
+                    <div class="filter-description">
+                        <h3>Find Your Crane</h3>
+                        <p>Filter equipment by crane type.</p>
+                    </div>
+
+                    <div class="filter-control">
+
+                        <label for="craneType">Crane Type</label>
+
+                        <select id="craneType"
+                                name="typeId"
+                                onchange="this.form.submit()">
+
+                            <option value="">All Crane Types</option>
+
+                            <option th:each="type : ${craneTypes}"
+                                    th:value="${type.typeId}"
+                                    th:text="${type.typeName}"
+                                    th:selected="${type.typeId == selectedTypeId}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <a th:href="@{/customer/browse-cranes}"
+                       class="filter-reset">
+                        Reset Filter
+                    </a>
+
+                </form>
+
+            </section>
+
+
+            <!-- Crane List Heading -->
+            <section class="crane-list-section">
+
+                <div class="crane-list-heading">
+
+                    <div>
+                        <h2>Our Crane Fleet</h2>
+
+                        <p>
+                            <span th:text="${#lists.size(cranes)}">0</span>
+                            cranes found
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Crane Cards -->
+                <div class="crane-card-grid"
+                     th:if="${not #lists.isEmpty(cranes)}">
+
+                    <div class="crane-card"
+                         th:each="crane : ${cranes}">
+
+                        <!-- Crane Type and Status -->
+                        <div class="crane-card-top">
+
+                            <span class="crane-type-label"
+                                  th:text="${crane.craneType.typeName}">
+                                Crane Type
+                            </span>
+
+                            <span class="crane-status"
+                                  th:classappend="${crane.craneStatus == 'Available'} ? ' available' :
+                                                  (${crane.craneStatus == 'Maintenance'} ? ' maintenance' : ' rented')"
+                                  th:text="${crane.craneStatus}">
+                                Available
+                            </span>
+
+                        </div>
+
+
+                        <!-- Crane Information -->
+                        <div class="crane-card-body">
+
+                            <div class="crane-card-icon">
+                                <span>CC</span>
+                            </div>
+
+                            <h3 th:text="${crane.craneName}">
+                                Crane Name
+                            </h3>
+
+                            <p class="crane-registration"
+                               th:text="${crane.registrationNumber}">
+                                Registration Number
+                            </p>
+
+
+                            <!-- Specifications -->
+                            <div class="crane-specifications">
+
+                                <div class="crane-spec-item">
+
+                                    <span>Capacity</span>
+
+                                    <strong th:text="${crane.capacity}">
+                                        0
+                                    </strong>
+
+                                </div>
+
+                                <div class="crane-spec-item">
+
+                                    <span>Rental Rate</span>
+
+                                    <strong>
+                                        ₹<span th:text="${crane.ratePerDay}"></span>
+                                    </strong>
+
+                                    <small>per day</small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Card Footer -->
+                        <div class="crane-card-footer">
+
+                            <a th:href="@{/customer/crane-details/{id}(id=${crane.craneId})}"
+                               class="crane-details-btn">
+                                View Details
+                                <span>&rarr;</span>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Empty State -->
+                <div class="no-cranes-message"
+                     th:if="${#lists.isEmpty(cranes)}">
+
+                    <div class="empty-crane-icon">CC</div>
+
+                    <h3>No Cranes Found</h3>
+
+                    <p>
+                        No cranes are available under the selected type.
+                        Try selecting another crane type.
+                    </p>
+
+                    <a th:href="@{/customer/browse-cranes}"
+                       class="welcome-btn">
+                        View All Cranes
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

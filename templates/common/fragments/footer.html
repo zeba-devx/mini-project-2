@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<footer th:fragment="footer" class="main-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+            <h3>CRANE CONNECT</h3>
+            <p>
+                Reliable heavy equipment rental solutions
+                for your construction projects.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/cranes}">Browse Cranes</a>
+            <a th:href="@{/registration}">Register</a>
+        </div>
+
+        <div class="footer-contact">
+            <h4>Contact</h4>
+            <p>Email: support@craneconnect.com</p>
+            <p>Equipment Rental Management</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            &copy; 2026 Crane Connect. All rights reserved.
+        </p>
+    </div>
+
+</footer>
+
+</body>
+</html>

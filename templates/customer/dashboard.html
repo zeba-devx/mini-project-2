@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Dashboard | Crane Connect</title>
+
+   <link rel="stylesheet" th:href="@{/css/style.css}">
+<link rel="stylesheet" th:href="@{/css/customer-style.css}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Customer Sidebar -->
+   <div th:replace="~{common/fragments/customer-sidebar :: customerSidebar('dashboard')}"></div>
+
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="customer-header">
+
+            <div>
+                <span class="header-label">CUSTOMER PORTAL</span>
+                <h1>Dashboard</h1>
+                <p>Manage your crane rentals and bookings.</p>
+            </div>
+
+            <a th:href="@{/customer/profile}" class="profile-shortcut">
+                <span class="profile-avatar">
+                    <span th:text="${#strings.substring(customer.customerName, 0, 1)}"></span>
+                </span>
+
+                <span th:text="${customer.customerName}"></span>
+            </a>
+
+        </header>
+
+
+        <div class="customer-content">
+
+            <!-- Welcome Banner -->
+            <section class="welcome-banner">
+
+                <div class="welcome-content">
+
+                    <span class="welcome-label">WELCOME BACK</span>
+
+                    <h2>
+                        Hello,
+                        <span th:text="${customer.customerName}">Customer</span>!
+                    </h2>
+
+                    <p>
+                        Your projects deserve the right equipment.
+                        Explore our crane fleet and manage your rentals
+                        from one place.
+                    </p>
+
+                    <a th:href="@{/customer/browse-cranes}"
+                       class="welcome-btn">
+                        Explore Cranes
+                        <span>&rarr;</span>
+                    </a>
+
+                </div>
+
+                <div class="welcome-decoration">
+                    <span>CC</span>
+                </div>
+
+            </section>
+
+
+            <!-- Rental Statistics -->
+            <section class="stats-section">
+
+                <div class="section-title">
+                    <div>
+                        <h2>Rental Overview</h2>
+                        <p>A quick summary of your bookings.</p>
+                    </div>
+                </div>
+
+                <div class="customer-stats">
+
+                    <div class="customer-stat-card">
+
+                        <div class="stat-icon total-icon">01</div>
+
+                        <div>
+                            <span>Total Rentals</span>
+                            <h3 th:text="${totalRentals}">0</h3>
+                        </div>
+
+                    </div>
+
+
+                    <div class="customer-stat-card">
+
+                        <div class="stat-icon pending-icon">02</div>
+
+                        <div>
+                            <span>Pending</span>
+                            <h3 th:text="${pendingRentals}">0</h3>
+                        </div>
+
+                    </div>
+
+
+                    <div class="customer-stat-card">
+
+                        <div class="stat-icon ongoing-icon">03</div>
+
+                        <div>
+                            <span>Ongoing</span>
+                            <h3 th:text="${ongoingRentals}">0</h3>
+                        </div>
+
+                    </div>
+
+
+                    <div class="customer-stat-card">
+
+                        <div class="stat-icon completed-icon">04</div>
+
+                        <div>
+                            <span>Completed</span>
+                            <h3 th:text="${completedRentals}">0</h3>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Quick Actions -->
+            <section class="quick-actions-section">
+
+                <div class="section-title">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Access your frequently used features.</p>
+                    </div>
+                </div>
+
+                <div class="quick-action-grid">
+
+                    <a th:href="@{/customer/browse-cranes}"
+                       class="quick-action-card">
+
+                        <div class="action-icon">01</div>
+
+                        <div>
+                            <h3>Browse Cranes</h3>
+                            <p>Explore our available crane fleet.</p>
+                        </div>
+
+                        <span class="action-arrow">&rarr;</span>
+
+                    </a>
+
+
+                    <a th:href="@{/customer/my-rentals}"
+                       class="quick-action-card">
+
+                        <div class="action-icon">02</div>
+
+                        <div>
+                            <h3>My Rentals</h3>
+                            <p>View and manage your bookings.</p>
+                        </div>
+
+                        <span class="action-arrow">&rarr;</span>
+
+                    </a>
+
+
+                    <a th:href="@{/customer/profile}"
+                       class="quick-action-card">
+
+                        <div class="action-icon">03</div>
+
+                        <div>
+                            <h3>My Profile</h3>
+                            <p>View and update your information.</p>
+                        </div>
+
+                        <span class="action-arrow">&rarr;</span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- Recent Rentals -->
+            <section class="recent-rentals-section">
+
+                <div class="section-title">
+
+                    <div>
+                        <h2>Recent Rentals</h2>
+                        <p>Your latest booking activities.</p>
+                    </div>
+
+                    <a th:href="@{/customer/my-rentals}"
+                       class="view-all-link">
+                        View All &rarr;
+                    </a>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table class="customer-table">
+
+                        <thead>
+                            <tr>
+                                <th>Rental ID</th>
+                                <th>Rental Period</th>
+                                <th>Amount</th>
+                                <th>Rental Status</th>
+                                <th>Payment</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="rental : ${recentRentals}">
+
+                                <td>
+                                    <strong th:text="'#' + ${rental.rentalId}"></strong>
+                                </td>
+
+                                <td>
+                                    <span th:text="${#temporals.format(rental.startDate, 'dd MMM yyyy')}"></span>
+                                    -
+                                    <span th:text="${#temporals.format(rental.endDate, 'dd MMM yyyy')}"></span>
+                                </td>
+
+                                <td>
+                                    <strong th:text="${rental.totalAmount}"></strong>
+                                </td>
+
+                                <td>
+                                    <span class="status-pill"
+                                          th:text="${rental.rentalStatus}">
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span th:if="${rental.payment == null}"
+                                          class="payment-unpaid">
+                                        Unpaid
+                                    </span>
+
+                                    <span th:unless="${rental.payment == null}"
+                                          class="payment-paid">
+                                        Paid
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <a th:href="@{/customer/view-rental/{id}(id=${rental.rentalId})}"
+                                       class="table-action">
+                                        View
+                                    </a>
+                                </td>
+
+                            </tr>
+
+
+                            <tr th:if="${#lists.isEmpty(recentRentals)}">
+
+                                <td colspan="6" class="empty-state">
+
+                                    <h3>No rentals yet</h3>
+
+                                    <p>
+                                        You haven't made any crane bookings.
+                                        Explore our crane fleet to get started.
+                                    </p>
+
+                                    <a th:href="@{/customer/browse-cranes}"
+                                       class="welcome-btn">
+                                        Browse Cranes
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

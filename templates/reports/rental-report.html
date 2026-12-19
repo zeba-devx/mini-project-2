@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rental Report | Crane Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <div th:replace="~{common/fragments/admin-sidebar :: adminSidebar('reports')}"></div>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Rental Report</h1>
+                <p>View and analyse rental records.</p>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <!-- Report Summary -->
+            <section class="dashboard-stats">
+
+                <div class="stat-card">
+                    <h3>Total Rentals</h3>
+                    <p th:text="${totalRentals}"></p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Rental Value</h3>
+                    <p th:text="${totalRentalValue}"></p>
+                </div>
+
+            </section>
+
+
+            <!-- Filters -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Filter Rental Report</h2>
+                </div>
+
+                <form th:action="@{/admin/rental-report}"
+                      method="get"
+                      class="report-filter-form">
+
+                    <div class="filter-group">
+                        <label for="fromDate">From Date</label>
+                        <input type="date"
+                               id="fromDate"
+                               name="fromDate"
+                               th:value="${fromDate}">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="toDate">To Date</label>
+                        <input type="date"
+                               id="toDate"
+                               name="toDate"
+                               th:value="${toDate}">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="status">Rental Status</label>
+
+                        <select id="status" name="status">
+
+                            <option value="">All Statuses</option>
+
+                            <option value="Pending"
+                                    th:selected="${selectedStatus == 'Pending'}">
+                                Pending
+                            </option>
+
+                            <option value="Confirmed"
+                                    th:selected="${selectedStatus == 'Confirmed'}">
+                                Confirmed
+                            </option>
+
+                            <option value="Ongoing"
+                                    th:selected="${selectedStatus == 'Ongoing'}">
+                                Ongoing
+                            </option>
+
+                            <option value="Completed"
+                                    th:selected="${selectedStatus == 'Completed'}">
+                                Completed
+                            </option>
+
+                            <option value="Cancelled"
+                                    th:selected="${selectedStatus == 'Cancelled'}">
+                                Cancelled
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button type="submit" class="btn-primary">
+                            Apply Filters
+                        </button>
+
+                        <a th:href="@{/admin/rental-report}"
+                           class="btn-secondary">
+                            Clear
+                        </a>
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Rental Records -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Rental Records</h2>
+                    <span th:text="${totalRentals} + ' records'"></span>
+                </div>
+
+                <div th:if="${errorMessage}"
+                     class="alert alert-danger"
+                     th:text="${errorMessage}">
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>Rental ID</th>
+                                <th>Customer</th>
+                                <th>Rental Period</th>
+                                <th>Selected Cranes</th>
+                                <th>Total Amount</th>
+                                <th>Rental Status</th>
+                                <th>Payment Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="rental : ${rentals}">
+
+                                <td th:text="${rental.rentalId}"></td>
+
+                                <td th:text="${rental.customer.customerName}"></td>
+
+                                <td>
+                                    <span th:text="${#temporals.format(rental.startDate, 'dd MMM yyyy')}"></span>
+                                    -
+                                    <span th:text="${#temporals.format(rental.endDate, 'dd MMM yyyy')}"></span>
+                                </td>
+
+                                <td>
+                                    <span th:each="item, stat : ${rental.rentalItems}">
+                                        <span th:text="${item.crane.craneName}"></span>
+                                        <span th:if="${!stat.last}">, </span>
+                                    </span>
+                                </td>
+
+                                <td th:text="${rental.totalAmount}"></td>
+
+                                <td th:text="${rental.rentalStatus}"></td>
+
+                                <td>
+                                    <span th:if="${rental.payment == null}">
+                                        Unpaid
+                                    </span>
+
+                                    <span th:unless="${rental.payment == null}">
+                                        Paid
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <a th:href="@{/admin/view-rental/{id}(id=${rental.rentalId})}"
+                                       class="btn-secondary">
+                                        View
+                                    </a>
+                                </td>
+
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(rentals)}">
+                                <td colspan="8" class="empty-message">
+                                    No rental records found.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

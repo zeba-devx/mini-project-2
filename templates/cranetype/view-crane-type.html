@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Cranes | Crane Connect</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Admin Sidebar -->
+    <div th:replace="~{common/fragments/admin-sidebar :: adminSidebar('crane-types')}"></div>
+
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div>
+                <h2>Crane Type Details</h2>
+                <p>View all cranes belonging to this category.</p>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <!-- Page Heading -->
+            <div class="section-heading">
+                <div>
+                    <h2 th:text="${craneType.typeName}">Mobile Crane</h2>
+                    <p>
+                        Total Cranes:
+                        <strong th:text="${#lists.size(cranesOfType)}">0</strong>
+                    </p>
+                </div>
+
+                <a th:href="@{/admin/crane-types}" class="btn-secondary">
+                    Back to Crane Types
+                </a>
+            </div>
+
+            <!-- Crane Table -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Crane List</h2>
+                        <p>All registered cranes under this type.</p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Crane Name</th>
+                                <th>Crane Number</th>
+                                <th>Capacity</th>
+                                <th>Rate Per Day</th>
+                                <th>Availability</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr th:each="crane, status : ${cranesOfType}">
+                                <td th:text="${status.count}"></td>
+                                <td th:text="${crane.craneName}"></td>
+                                <td th:text="${crane.craneNumber}"></td>
+                                <td th:text="${crane.capacity}"></td>
+                                <td th:text="${crane.ratePerDay}"></td>
+
+                                <td>
+                                    <span class="status"
+                                          th:classappend="${crane.craneStatus == 'Available'} ? ' status-available' : ' status-unavailable'"
+                                          th:text="${crane.craneStatus}">
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(cranesOfType)}">
+                                <td colspan="6" class="empty-message">
+                                    No cranes are registered under this type yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+    </main>
+</div>
+
+</body>
+</html>

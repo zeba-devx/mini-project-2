@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book a Crane | Crane Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/customer-style.css}">
+</head>
+
+<body>
+
+<div class="dashboard-layout customer-dashboard">
+
+    <!-- Customer Sidebar -->
+    <div th:replace="~{common/fragments/customer-sidebar :: customerSidebar('rentals')}"></div>
+
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="customer-header">
+            <div>
+                <span class="header-label">BOOKING REQUEST</span>
+                <h1>Book a Crane</h1>
+                <p>Select your equipment and preferred rental period.</p>
+            </div>
+
+            <a th:href="@{/customer/profile}" class="profile-shortcut">
+
+                <span class="profile-avatar"
+                      th:text="${#strings.substring(customer.customerName, 0, 1)}">
+                    C
+                </span>
+
+                <span th:text="${customer.customerName}"></span>
+
+            </a>
+        </header>
+
+
+        <div class="customer-content">
+
+            <!-- Breadcrumb -->
+            <div class="crane-breadcrumb">
+                <a th:href="@{/customer/dashboard}">Dashboard</a>
+                <span>/</span>
+                <a th:href="@{/customer/browse-cranes}">Browse Cranes</a>
+                <span>/</span>
+                <span>Book a Crane</span>
+            </div>
+
+
+            <!-- Booking Introduction -->
+            <section class="booking-intro">
+
+                <div>
+                    <h2>Plan Your Equipment Rental</h2>
+
+                    <p>
+                        Select one or more cranes, choose your rental dates
+                        and review the estimated rental amount before
+                        submitting your booking request.
+                    </p>
+                </div>
+
+                <div class="booking-intro-mark">CC</div>
+
+            </section>
+
+
+            <!-- Booking Form -->
+            <form th:action="@{/customer/save-rental}"
+                  th:object="${rentalForm}"
+                  method="post"
+                  id="customerRentalForm">
+
+
+                <!-- Rental Error -->
+                <div th:if="${rentalError}"
+                     class="customer-error"
+                     th:text="${rentalError}">
+                </div>
+
+
+                <!-- STEP 1: SELECT CRANES -->
+                <section class="booking-section">
+
+                    <div class="booking-section-heading">
+                        <div class="step-number">01</div>
+
+                        <div>
+                            <h2>Select Cranes</h2>
+                            <p>You can select multiple cranes, including different types.</p>
+                        </div>
+                    </div>
+
+
+                    <!-- Crane Selection Controls -->
+                    <div class="crane-selection-controls">
+
+                        <div class="booking-field">
+
+                            <label for="craneType">Crane Type</label>
+
+                            <select id="craneType">
+
+                                <option value="">Select Crane Type</option>
+
+                                <option th:each="type : ${craneTypes}"
+                                        th:value="${type.typeId}"
+                                        th:text="${type.typeName}">
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="booking-field">
+
+                            <label for="craneSelect">Select Crane</label>
+
+                            <select id="craneSelect" disabled>
+
+                                <option value="">Choose a crane type first</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <button type="button"
+                                id="addCraneBtn"
+                                class="add-crane-btn"
+                                disabled>
+                            + Add Crane
+                        </button>
+
+                    </div>
+
+
+                    <div id="craneError" class="customer-error" hidden></div>
+
+
+                    <!-- Selected Cranes -->
+                    <div class="selected-cranes-container">
+
+                        <div class="selected-cranes-heading">
+                            <h3>Selected Cranes</h3>
+
+                            <span id="selectedCraneCount" class="selected-count">
+                                0 selected
+                            </span>
+                        </div>
+
+
+                        <div class="table-wrapper">
+
+                            <table class="customer-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Crane Name</th>
+                                        <th>Registration No.</th>
+                                        <th>Capacity</th>
+                                        <th>Rate / Day</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="selectedCraneTable">
+
+                                    <tr id="emptyCraneRow">
+                                        <td colspan="6" class="empty-state">
+                                            No cranes selected yet.
+                                            Choose a crane type and add cranes.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <!-- Hidden craneIds inputs generated by JavaScript -->
+                        <div id="craneInputs"></div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STEP 2: RENTAL PERIOD -->
+                <section class="booking-section">
+
+                    <div class="booking-section-heading">
+                        <div class="step-number">02</div>
+
+                        <div>
+                            <h2>Rental Period</h2>
+                            <p>Choose the dates for which you need the cranes.</p>
+                        </div>
+                    </div>
+
+
+                    <div class="rental-date-grid">
+
+                        <div class="booking-field">
+
+                            <label for="startDate">Start Date</label>
+
+                            <input type="date"
+                                   id="startDate"
+                                   th:field="*{startDate}"
+                                   required>
+
+                            <small class="field-error"
+                                   th:if="${#fields.hasErrors('startDate')}"
+                                   th:errors="*{startDate}">
+                            </small>
+
+                        </div>
+
+
+                        <div class="booking-field">
+
+                            <label for="endDate">End Date</label>
+
+                            <input type="date"
+                                   id="endDate"
+                                   th:field="*{endDate}"
+                                   required>
+
+                            <small class="field-error"
+                                   th:if="${#fields.hasErrors('endDate')}"
+                                   th:errors="*{endDate}">
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <p class="date-help-text">
+                        Both the start date and end date are included
+                        in the rental duration.
+                    </p>
+
+                </section>
+
+
+                <!-- STEP 3: ESTIMATED AMOUNT -->
+                <section class="booking-estimate-section">
+
+                    <div>
+                        <span class="estimate-label">ESTIMATED RENTAL AMOUNT</span>
+
+                        <h2 id="grandTotal">₹0.00</h2>
+
+                        <p id="rentalDuration">
+                            Select rental dates to calculate the amount.
+                        </p>
+                    </div>
+
+                    <div class="estimate-icon">₹</div>
+
+                </section>
+
+
+                <!-- Form Actions -->
+                <div class="booking-form-actions">
+
+                    <a th:href="@{/customer/browse-cranes}"
+                       class="btn-secondary">
+                        Cancel
+                    </a>
+
+                    <button type="submit"
+                            class="crane-book-btn">
+                        Submit Booking Request
+                        <span>&rarr;</span>
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+    </main>
+
+</div>
+
+
+<!-- Existing selected crane(s) passed by the controller -->
+<script th:inline="javascript">
+    const existingCraneItems = /*[[${selectedCraneItems}]]*/ [];
+
+    const availableCraneUrl =
+        /*[[@{/customer/available-cranes/}]]*/
+        "/customer/available-cranes/";
+</script>
+
+<script th:src="@{/js/customer-add-rental.js}"></script>
+
+</body>
+</html>

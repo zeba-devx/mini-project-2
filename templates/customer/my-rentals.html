@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Rentals | Crane Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/customer-style.css}">
+</head>
+
+<body>
+
+<div class="dashboard-layout customer-dashboard">
+
+    <!-- Customer Sidebar -->
+    <div th:replace="~{common/fragments/customer-sidebar :: customerSidebar('rentals')}">
+    </div>
+
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="customer-header">
+
+            <div>
+                <span class="header-label">MY ACCOUNT</span>
+                <h1>My Rentals</h1>
+                <p>View and manage your crane rental bookings.</p>
+            </div>
+
+            <a th:href="@{/customer/profile}" class="profile-shortcut">
+
+                <span class="profile-avatar"
+                      th:text="${#strings.substring(customer.customerName, 0, 1)}">
+                    C
+                </span>
+
+                <span th:text="${customer.customerName}"></span>
+
+            </a>
+
+        </header>
+
+
+        <div class="customer-content">
+
+            <!-- Page Introduction -->
+            <section class="browse-intro">
+
+                <div>
+                    <h2>Your Rental Bookings</h2>
+
+                    <p>
+                        Track your booking requests, view selected equipment
+                        and check the payment status of your rentals.
+                    </p>
+                </div>
+
+                <div class="browse-intro-icon">CC</div>
+
+            </section>
+
+
+            <!-- Success Message -->
+            <div th:if="${successMessage}"
+                 class="customer-success"
+                 th:text="${successMessage}">
+            </div>
+
+
+            <!-- Rental Summary -->
+            <section class="customer-rental-summary">
+
+                <div>
+                    <span>Total Bookings</span>
+                    <strong th:text="${#lists.size(rentals)}">0</strong>
+                </div>
+
+                <div>
+                    <span>Pending</span>
+                    <strong th:text="${#lists.size(rentals.?[rentalStatus == 'Pending'])}">0</strong>
+                </div>
+
+                <div>
+                    <span>Ongoing</span>
+                    <strong th:text="${#lists.size(rentals.?[rentalStatus == 'Ongoing'])}">0</strong>
+                </div>
+
+                <div>
+                    <span>Completed</span>
+                    <strong th:text="${#lists.size(rentals.?[rentalStatus == 'Completed'])}">0</strong>
+                </div>
+
+            </section>
+
+
+            <!-- Rental Records -->
+            <section class="recent-rentals-section">
+
+                <div class="section-title">
+
+                    <div>
+                        <h2>Rental History</h2>
+                        <p>Your bookings are arranged from newest to oldest.</p>
+                    </div>
+
+                    <a th:href="@{/customer/browse-cranes}"
+                       class="welcome-btn">
+                        + Book a Crane
+                    </a>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table class="customer-table">
+
+                        <thead>
+                            <tr>
+                                <th>Rental ID</th>
+                                <th>Selected Cranes</th>
+                                <th>Rental Period</th>
+                                <th>Total Amount</th>
+                                <th>Rental Status</th>
+                                <th>Payment</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr th:each="rental : ${rentals}">
+
+                                <!-- Rental ID -->
+                                <td>
+                                    <strong th:text="'#' + ${rental.rentalId}"></strong>
+                                </td>
+
+
+                                <!-- Selected Cranes -->
+                                <td>
+                                    <div class="rental-crane-list">
+
+                                        <span th:each="item, stat : ${rental.rentalItems}">
+                                            <span th:text="${item.crane.craneName}"></span>
+                                            <span th:if="${!stat.last}">, </span>
+                                        </span>
+
+                                    </div>
+                                </td>
+
+
+                                <!-- Rental Dates -->
+                                <td>
+                                    <span th:text="${#temporals.format(rental.startDate, 'dd MMM yyyy')}"></span>
+                                    -
+                                    <span th:text="${#temporals.format(rental.endDate, 'dd MMM yyyy')}"></span>
+                                </td>
+
+
+                                <!-- Amount -->
+                                <td>
+                                    <strong th:text="${rental.totalAmount}"></strong>
+                                </td>
+
+
+                                <!-- Rental Status -->
+                                <td>
+
+                                    <span class="status-pill"
+                                          th:classappend="${rental.rentalStatus == 'Pending'} ? ' status-pending' :
+                                          (${rental.rentalStatus == 'Confirmed'} ? ' status-confirmed' :
+                                          (${rental.rentalStatus == 'Ongoing'} ? ' status-ongoing' :
+                                          (${rental.rentalStatus == 'Completed'} ? ' status-completed' : ' status-cancelled')))"
+                                          th:text="${rental.rentalStatus}">
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Payment Status -->
+                                <td>
+
+                                    <span th:if="${rental.payment == null}"
+                                          class="payment-unpaid">
+                                        Unpaid
+                                    </span>
+
+                                    <span th:unless="${rental.payment == null}"
+                                          class="payment-paid">
+                                        Paid
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Actions -->
+                                <td>
+
+                                    <div class="rental-action-buttons">
+
+                                        <a th:href="@{/customer/view-rental/{id}(id=${rental.rentalId})}"
+                                           class="table-action">
+                                            View
+                                        </a>
+
+
+                                        <!-- Edit only Pending and Unpaid -->
+                                        <a th:if="${rental.rentalStatus == 'Pending' and rental.payment == null}"
+                                           th:href="@{/customer/edit-rental/{id}(id=${rental.rentalId})}"
+                                           class="table-action edit-action">
+                                            Edit
+                                        </a>
+
+
+                                        <!-- Cancel only Pending and Unpaid -->
+                                        <form th:if="${rental.rentalStatus == 'Pending' and rental.payment == null}"
+                                              th:action="@{/customer/cancel-rental/{id}(id=${rental.rentalId})}"
+                                              method="post"
+                                              onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+
+                                            <button type="submit" class="cancel-action">
+                                                Cancel
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- Empty State -->
+                            <tr th:if="${#lists.isEmpty(rentals)}">
+
+                                <td colspan="7" class="empty-state">
+
+                                    <h3>No Rentals Found</h3>
+
+                                    <p>
+                                        You haven't made any crane bookings yet.
+                                        Explore our fleet and book your first crane.
+                                    </p>
+
+                                    <a th:href="@{/customer/browse-cranes}"
+                                       class="welcome-btn">
+                                        Browse Cranes
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

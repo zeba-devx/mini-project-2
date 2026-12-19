@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<aside th:fragment="customerSidebar(activePage)"
+       class="sidebar customer-sidebar">
+
+    <!-- Sidebar Branding -->
+    <div class="sidebar-heading">
+
+        <span class="sidebar-logo">CC</span>
+
+        <div>
+            <h3>CRANE CONNECT</h3>
+            <small>Customer Portal</small>
+        </div>
+
+    </div>
+
+
+    <!-- Navigation -->
+    <nav class="sidebar-menu">
+
+        <!-- My Account -->
+        <div class="sidebar-section-title">MY ACCOUNT</div>
+
+        <a th:href="@{/customer/dashboard}"
+           th:classappend="${activePage == 'dashboard'} ? ' active' : ''">
+
+            <span class="menu-icon">▦</span>
+            Dashboard
+
+        </a>
+
+        <a th:href="@{/customer/browse-cranes}"
+           th:classappend="${activePage == 'cranes'} ? ' active' : ''">
+
+            <span class="menu-icon">🏗</span>
+            Browse Cranes
+
+        </a>
+
+
+        <!-- My Rentals -->
+        <div class="sidebar-section-title">MY RENTALS</div>
+
+        <a th:href="@{/customer/my-rentals}"
+           th:classappend="${activePage == 'rentals'} ? ' active' : ''">
+
+            <span class="menu-icon">▤</span>
+            My Bookings
+
+        </a>
+
+        <a th:href="@{/customer/payments}"
+           th:classappend="${activePage == 'payments'} ? ' active' : ''">
+
+            <span class="menu-icon">₹</span>
+            Payment History
+
+        </a>
+
+
+        <!-- Account Settings -->
+        <div class="sidebar-section-title">ACCOUNT SETTINGS</div>
+
+        <a th:href="@{/customer/profile}"
+           th:classappend="${activePage == 'profile'} ? ' active' : ''">
+
+            <span class="menu-icon">♙</span>
+            My Profile
+
+        </a>
+
+    </nav>
+
+
+    <!-- Sidebar Bottom -->
+    <div class="sidebar-bottom">
+
+        <div class="admin-profile">
+
+            <div class="profile-avatar">C</div>
+
+            <div>
+                <strong>Customer Account</strong>
+                <small>Crane Connect</small>
+            </div>
+
+        </div>
+
+        <!-- Logout -->
+        <form th:action="@{/logout}" method="post">
+
+            <button type="submit" class="sidebar-logout">
+                ↪ Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${pageTitle} + ' | Crane Connect'">Crane Type Form</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Admin Sidebar -->
+        <div th:replace="~{common/fragments/admin-sidebar :: adminSidebar('crane-types')}">
+        </div>
+
+        <main class="dashboard-main">
+
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div>
+                    <h2 th:text="${pageTitle}">Add Crane Type</h2>
+                    <p>Manage crane categories in Crane Connect.</p>
+                </div>
+            </header>
+
+            <div class="page-container">
+
+                <!-- Breadcrumb -->
+                <div class="section-heading">
+                    <div>
+                        <h2 th:text="${pageTitle}">Add Crane Type</h2>
+                        <p>
+                            Enter the crane type details below.
+                        </p>
+                    </div>
+
+                    <a th:href="@{/admin/crane-types}"
+                       class="btn-secondary">
+                        ← Back to Crane Types
+                    </a>
+                </div>
+
+                <!-- Form Card -->
+                <section class="dashboard-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Crane Type Details</h2>
+                            <p>Provide the required information.</p>
+                        </div>
+                    </div>
+
+                    <form th:action="${formAction}"
+                          th:object="${craneType}"
+                          method="post">
+
+                        <!-- Hidden ID for Edit -->
+                        <input type="hidden" th:field="*{typeId}">
+
+                        <!-- Crane Type Name -->
+                        <div class="form-group">
+
+                            <label for="typeName">Crane Type Name</label>
+
+                            <input type="text"
+                                   id="typeName"
+                                   th:field="*{typeName}"
+                                   placeholder="Enter crane type name"
+                                   required>
+
+                            <small class="field-error"
+                                   th:if="${#fields.hasErrors('typeName')}"
+                                   th:errors="*{typeName}">
+                            </small>
+
+                        </div>
+
+
+                        <!-- Buttons -->
+                        <div class="form-actions">
+
+                            <a th:href="@{/admin/crane-types}"
+                               class="btn-secondary">
+                                Cancel
+                            </a>
+
+                            <button type="submit" class="btn-primary"
+                                    th:text="${pageTitle == 'Add Crane Type'} ? 'Save Crane Type' : 'Update Crane Type'">
+                                Save Crane Type
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+            <!-- Footer -->
+            <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Rental | Crane Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <div th:replace="~{common/fragments/admin-sidebar :: adminSidebar('rentals')}"></div>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h2>Edit Rental</h2>
+                <p>Update rental booking details.</p>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Edit Rental Details</h2>
+                    <p>Modify customer, dates and selected cranes.</p>
+                </div>
+            </div>
+
+            <div th:if="${rentalError}"
+                 class="alert alert-danger"
+                 th:text="${rentalError}">
+            </div>
+
+            <form th:action="@{/admin/update-rental/{id}(id=${rentalId})}"
+                  th:object="${rentalForm}"
+                  method="post"
+                  id="rentalForm">
+
+                <!-- Customer -->
+                <section class="dashboard-section">
+
+                    <h3>Customer Details</h3>
+
+                    <div class="form-group">
+                        <label for="customerId">Select Customer</label>
+
+                        <select id="customerId"
+                                th:field="*{customerId}"
+                                required>
+
+                            <option value="">Select Customer</option>
+
+                            <option th:each="customer : ${customers}"
+                                    th:value="${customer.customerId}"
+                                    th:text="${customer.customerName}">
+                            </option>
+
+                        </select>
+
+                        <small class="error"
+                               th:errors="*{customerId}"></small>
+                    </div>
+
+                </section>
+
+                <!-- Crane Selection -->
+                <section class="dashboard-section">
+
+                    <h3>Crane Details</h3>
+
+                    <div class="form-group">
+                        <label for="craneType">Crane Type</label>
+
+                        <select id="craneType">
+
+                            <option value="">Select Crane Type</option>
+
+                            <option th:each="type : ${craneTypes}"
+                                    th:value="${type.typeId}"
+                                    th:text="${type.typeName}">
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="craneSelect">Select Crane</label>
+
+                        <select id="craneSelect" disabled>
+                            <option value="">Select Crane</option>
+                        </select>
+                    </div>
+
+                    <button type="button"
+                            id="addCraneBtn"
+                            class="btn-secondary">
+                        + Add Crane
+                    </button>
+
+                    <p id="craneError" class="error"></p>
+
+                    <h3>Selected Cranes</h3>
+
+                    <div class="table-wrapper">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Crane Name</th>
+                                    <th>Registration Number</th>
+                                    <th>Capacity</th>
+                                    <th>Rate / Day</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="selectedCraneTable">
+                                <!-- JavaScript loads existing cranes -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div id="craneInputs"></div>
+
+                </section>
+
+                <!-- Rental Dates -->
+                <section class="dashboard-section">
+
+                    <h3>Rental Period</h3>
+
+                    <div class="form-group">
+                        <label for="startDate">Start Date</label>
+
+                        <input type="date"
+                               id="startDate"
+                               th:field="*{startDate}"
+                               required>
+
+                        <small class="error"
+                               th:errors="*{startDate}"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endDate">End Date</label>
+
+                        <input type="date"
+                               id="endDate"
+                               th:field="*{endDate}"
+                               required>
+
+                        <small class="error"
+                               th:errors="*{endDate}"></small>
+                    </div>
+
+                </section>
+
+                <!-- Total -->
+                <section class="dashboard-section">
+
+                    <h3>Estimated Total Amount</h3>
+
+                    <h2 id="grandTotal">₹0.00</h2>
+
+                    <p>Final amount will be calculated by the server.</p>
+
+                </section>
+
+                <div class="form-actions">
+
+                    <button type="submit" class="btn-primary">
+                        Update Rental
+                    </button>
+
+                    <a th:href="@{/admin/rentals}"
+                       class="btn-secondary">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+    </main>
+
+</div>
+
+<!-- Existing cranes for JavaScript initialization -->
+<script th:inline="javascript">
+    const existingCraneItems =
+        /*[[${selectedCraneItems}]]*/ [];
+</script>
+
+<script th:src="@{/js/edit-rental.js}"></script>
+
+</body>
+</html>

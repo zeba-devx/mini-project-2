@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Rental | Crane Connect</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+	<div class="dashboard-layout">
+
+		<div
+			th:replace="~{common/fragments/admin-sidebar :: adminSidebar('rentals')}"></div>
+
+		<main class="dashboard-main">
+
+			<header class="dashboard-header">
+				<div>
+					<h2>Add New Rental</h2>
+					<p>Create a crane rental booking for a customer.</p>
+				</div>
+			</header>
+
+			<div class="page-container">
+
+				<div th:if="${rentalError}" class="alert alert-danger"
+					th:text="${rentalError}"></div>
+
+				<form th:action="@{/admin/save-rentals}" th:object="${rentalForm}"
+					method="post" id="rentalForm">
+
+					<!-- Customer Selection -->
+					<section class="dashboard-section">
+
+						<div class="section-heading">
+							<div>
+								<h2>Customer Details</h2>
+								<p>Select the customer for this rental.</p>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label>Select Customer</label> <select class="form-control"
+								th:field="*{customerId}" required>
+								<option value="">Select Customer</option>
+
+								<option th:each="customer : ${customers}"
+									th:value="${customer.customerId}"
+									th:text="${customer.customerName}"></option>
+							</select> <small class="text-danger" th:errors="*{customerId}"></small>
+						</div>
+
+					</section>
+
+
+					<!-- Crane Selection -->
+					<section class="dashboard-section">
+
+						<div class="section-heading">
+							<div>
+								<h2>Crane Selection</h2>
+								<p>Select the crane type and add the required cranes.</p>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label>Crane Type</label> <select id="craneType"
+								class="form-control">
+								<option value="">Select Crane Type</option>
+
+								<option th:each="type : ${craneTypes}" th:value="${type.typeId}"
+									th:text="${type.typeName}"></option>
+							</select>
+						</div>
+
+						<div class="form-group">
+							<label>Select Crane</label> <select id="craneSelect"
+								class="form-control" disabled>
+								<option value="">Select Crane Type First</option>
+							</select>
+						</div>
+
+						<button type="button" id="addCraneBtn" class="btn-primary"
+							disabled>+ Add Crane</button>
+
+						<div id="craneError" class="text-danger mt-2"></div>
+
+						<!-- Selected Cranes -->
+						<div class="table-wrapper mt-4">
+
+							<table class="data-table">
+
+								<thead>
+									<tr>
+										<th>Sl No</th>
+										<th>Crane Name</th>
+										<th>Registration No.</th>
+										<th>Capacity</th>
+										<th>Rate / Day</th>
+										<th>Action</th>
+									</tr>
+								</thead>
+
+								<tbody id="selectedCraneTable">
+									<tr>
+										<td colspan="6" class="empty-message">No cranes selected
+											yet.</td>
+									</tr>
+								</tbody>
+
+							</table>
+
+						</div>
+
+						<!-- Repeated hidden inputs will be added here -->
+						<div id="craneInputs"></div>
+
+					</section>
+
+
+					<!-- Rental Dates -->
+					<section class="dashboard-section">
+
+						<div class="section-heading">
+							<div>
+								<h2>Rental Period</h2>
+								<p>Choose the rental period for all selected cranes.</p>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label>Start Date</label> <input type="date"
+								th:field="*{startDate}" id="startDate" class="form-control"
+								required> <small class="text-danger"
+								th:errors="*{startDate}"></small>
+						</div>
+
+						<div class="form-group">
+							<label>End Date</label> <input type="date" th:field="*{endDate}"
+								id="endDate" class="form-control" required> <small
+								class="text-danger" th:errors="*{endDate}"></small>
+						</div>
+
+					</section>
+
+
+					<!-- Total and Actions -->
+					<section class="dashboard-section">
+
+						<div class="section-heading">
+							<h2>Rental Summary</h2>
+						</div>
+
+						<div class="total-box">
+							<span>Estimated Total Amount</span>
+							<h2 id="grandTotal">₹0.00</h2>
+							<small>Final amount will be calculated by the server.</small>
+						</div>
+
+						<div class="mt-4">
+							<button type="submit" class="btn-primary">Save Rental</button>
+
+							<a th:href="@{/admin/rentals}" class="btn-secondary"> Cancel
+							</a>
+						</div>
+
+					</section>
+
+				</form>
+
+			</div>
+
+			<div th:replace="~{common/fragments/footer :: footer}"></div>
+
+		</main>
+
+	</div>
+
+	<script th:src="@{/js/add-rental.js}"></script>
+
+</body>
+</html>

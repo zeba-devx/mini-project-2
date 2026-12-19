@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crane Types | Crane Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Admin Sidebar -->
+        <div th:replace="~{common/fragments/admin-sidebar :: adminSidebar('crane-types')}">
+        </div>
+
+        <main class="dashboard-main">
+
+            <!-- Page Header -->
+            <header class="dashboard-header">
+                <div>
+                    <h2>Crane Type Management</h2>
+                    <p>Manage and organize different categories of cranes.</p>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-container">
+
+                <!-- Heading and Add Button -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Crane Types</h2>
+                        <p>View and manage all available crane categories.</p>
+                    </div>
+
+                    <a th:href="@{/admin/add-crane-types}"
+                       class="btn-primary">
+                        + Add Crane Type
+                    </a>
+                </div>
+
+                <!-- Summary Card -->
+                <section class="dashboard-stats">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🏗️</div>
+
+                        <div>
+                            <p>Total Crane Types</p>
+                            <h2 th:text="${#lists.size(craneTypes)}">0</h2>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Crane Type Table -->
+                <section class="dashboard-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>All Crane Types</h2>
+                            <p>List of registered crane categories.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Sl No</th>
+                                    <th>Crane Type Name</th>
+                                    <th>No Of Cranes</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="type,status : ${craneTypes}">
+
+                                    <td th:text="${status.count}"></td>
+
+                                    <td th:text="${type.typeName}"></td>
+								
+									<td th:text="${craneCounts.get(type.typeId) != null
+							                        ? craneCounts.get(type.typeId) : 0}">
+							         </td>
+
+                                    <td>
+                                        <a th:href="@{/admin/edit-crane-types/{id}(id=${type.typeId})}"
+                                           class="btn-secondary">
+                                            Edit
+                                        </a>
+                                        
+                                        <a th:href="@{/admin/view-crane-types/{id}(id=${type.typeId})}"
+                                           class="btn-secondary">
+                                            View
+                                        </a>
+                                    </td>
+                                    
+
+                                </tr>
+
+                                <!-- Empty Table Message -->
+                                <tr th:if="${#lists.isEmpty(craneTypes)}">
+                                    <td colspan="4" class="empty-message">
+                                        No crane types found. Add your first crane type.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Footer -->
+            <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

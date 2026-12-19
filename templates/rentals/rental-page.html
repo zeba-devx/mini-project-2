@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Management | Crane Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+        <!-- Admin Sidebar -->
+        <div th:replace="~{common/fragments/admin-sidebar :: adminSidebar('rentals')}">
+        </div>
+        
+        <main class="dashboard-main">
+        
+        
+        <!-- Page Header -->
+            <header class="dashboard-header">
+                <div>
+                    <h2>Rental Management</h2>
+                    <p>Manage and organize Rentals.</p>
+                </div>
+            </header>
+            
+             <!-- Page Content -->
+            <div class="page-container">
+            <div th:if="${successMessage}" class="alert alert-success"
+			     th:text="${successMessage}"></div>
+			
+			<div th:if="${errorMessage}" class="alert alert-danger"
+			     th:text="${errorMessage}"></div>
+
+                <!-- Heading and Add Button -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Rentals</h2>
+                        <p>View and manage all Rentals.</p>
+                    </div>
+
+                    <a th:href="@{/admin/add-rentals}"
+                       class="btn-primary">
+                        + Add Rental 
+                    </a>
+                </div>
+                
+                <!-- Summary Card -->
+                <section class="dashboard-stats">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🏗️</div>
+
+                        <div>
+                            <p>Total Rental</p>
+                            <h2 th:text="${#lists.size(rentals)}">0</h2>
+                        </div>
+                    </div>
+
+                </section>
+                
+                 <!-- Customer Table -->
+                <section class="dashboard-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>All Rentals</h2>
+                            <p>List of All Rental Details.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Sl No</th>
+                                    <th>Customer Name</th>
+                                    <th>Start Date</th>
+                                    <th>End date</th>
+                                    <th>Total Amount</th>
+                                    <th>Rental Status</th>
+                                    <th>Payment Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            
+                             <tbody>
+
+                                <tr th:each="rental,status : ${rentals}">
+
+                                    <td th:text="${status.count}"></td>
+
+                                    <td th:text="${rental.customer.customerName}"></td>
+                                    
+                                    <td th:text="${rental.startDate}"></td>
+                                    
+                                    <td th:text="${rental.endDate}"></td>
+                                    
+                                    <td th:text="${rental.totalAmount}"></td>
+                                    
+                                    
+                                    <td th:text="${rental.rentalStatus}"></td>
+                                    
+                                    <td>
+									    <span th:if="${rental.payment == null}"
+									          class="status-unpaid">
+									        Unpaid
+									    </span>
+									
+									    <span th:if="${rental.payment != null}"
+									          class="status-paid">
+									        Paid
+									    </span>
+									</td>
+                                    
+                                    
+
+                                    <td>
+
+									    <!-- View is always available -->
+									    <a th:href="@{/admin/view-rental/{id}(id=${rental.rentalId})}"
+									       class="btn-secondary">
+									        View
+									    </a>
+									
+									    <!-- Edit and Delete only for unpaid rentals -->
+									    <th:block th:if="${rental.payment == null}">
+									
+									        <a th:href="@{/admin/edit-rental/{id}(id=${rental.rentalId})}"
+									           class="btn-secondary">
+									            Edit
+									        </a>
+									
+									       <form th:action="@{/admin/delete-rental/{id}(id=${rental.rentalId})}"
+											      method="post"
+											      style="display:inline;">
+											
+											    <button type="submit"
+											            class="btn-danger"
+											            th:if="${rental.payment == null}"
+											            onclick="return confirm('Are you sure you want to delete this rental?');">
+											        Delete
+											    </button>
+											
+											    <span th:unless="${rental.payment == null}"
+											          class="text-muted">
+											        Paid
+											    </span>
+											   </form>
+											
+											
+									
+									    </th:block>
+									
+									    <span th:if="${rental.payment != null}"
+									          class="text-muted">
+									        Paid
+									    </span>
+									
+									</td>
+                                    
+
+                                </tr>
+
+                                <!-- Empty Table Message -->
+                                <tr th:if="${#lists.isEmpty(rentals)}">
+                                    <td colspan="8" class="empty-message">
+                                        No Rentals found. Add your first Rentals.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+                        
+                        </div>
+
+                </section>
+
+            </div>
+
+            <!-- Footer -->
+            <div th:replace="~{common/fragments/footer :: footer}"></div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
+                        
+                            
+                
+                        
